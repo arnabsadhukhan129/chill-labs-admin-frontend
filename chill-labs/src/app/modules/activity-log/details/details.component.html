@@ -1,0 +1,103 @@
+<div class="p-6 bg-white rounded-xl shadow-md">
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-4">
+    <h2 class="text-2xl font-semibold text-gray-800">Activity Logs</h2>
+
+    <!-- Search -->
+    <div class="flex items-center gap-2">
+      <input
+        type="text"
+        placeholder="Search by action / content / user"
+        class="w-72 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        [(ngModel)]="search"
+        (keyup.enter)="onSearch()"
+      />
+      <button
+        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+        (click)="onSearch()">
+        Search
+      </button>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <nav class="text-sm text-gray-600 mb-3">
+    <ol class="flex items-center space-x-2">
+      <li>
+        <a routerLink="/dashboard/SUPER_ADMIN" class="hover:text-blue-600">Dashboard</a>
+      </li>
+      <li>/</li>
+      <li>
+        <a routerLink="/dashboard/activity-log" class="hover:text-blue-600">Activity Logs</a>
+      </li>
+      <li *ngIf="breadcrumbLabel">/</li>
+      <li *ngIf="breadcrumbLabel">
+        <a [routerLink]="breadcrumbLink" class="hover:text-blue-600 capitalize">{{ breadcrumbLabel }}</a>
+      </li>
+      <li>/</li>
+      <li class="capitalize font-medium text-gray-800">
+        Logs
+        <span *ngIf="userName" class="text-gray-500">({{ userName }})</span>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center text-gray-600 py-6">
+    Loading...
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!loading" class="overflow-auto rounded-xl shadow-sm">
+    <table class="min-w-full text-left text-gray-800 text-sm">
+      <thead class="bg-gray-800 text-white whitespace-nowrap">
+        <tr>
+          <th class="px-5 py-3">#</th>
+          <th class="px-5 py-3">Action</th>
+          <th class="px-5 py-3">Content</th>
+          <th class="px-5 py-3">Content Type</th>
+          <th class="px-5 py-3">User</th>
+          <th class="px-5 py-3">Email</th>
+          <th class="px-5 py-3">Role</th>
+          <th class="px-5 py-3">Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let log of logs; let i = index" class="border-b hover:bg-gray-100 transition">
+          <td class="px-5 py-3">{{ (page - 1) * limit + (i + 1) }}</td>
+          <td class="px-5 py-3 capitalize font-medium">{{ log.action }}</td>
+          <td class="px-5 py-3">{{ log.contentName }}</td>
+          <td class="px-5 py-3 capitalize">{{ log.contentType }}</td>
+          <td class="px-5 py-3">{{ log.user?.name }}</td>
+          <td class="px-5 py-3">{{ log.user?.email }}</td>
+          <td class="px-5 py-3">{{ log.user?.role | role }}</td>
+          <td class="px-5 py-3">{{ log.createdAt | date:'medium' }}</td>
+        </tr>
+        <tr *ngIf="logs.length === 0">
+          <td colspan="8" class="text-center py-6 text-gray-500">No logs found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex justify-between items-center mt-4">
+    <button class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50" 
+            [disabled]="page === 1" (click)="goToPage(page - 1)">Previous</button>
+
+    <div class="flex space-x-1">
+      <button *ngFor="let _ of [].constructor(totalPages); let i = index"
+              class="px-3 py-1 rounded border text-sm"
+              [ngClass]="page === i+1 ? 'bg-blue-600 text-white' : 'bg-white'"
+              (click)="goToPage(i + 1)">
+        {{ i + 1 }}
+      </button>
+    </div>
+
+    <button class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+            [disabled]="page === totalPages" (click)="goToPage(page + 1)">Next</button>
+  </div>
+
+</div>

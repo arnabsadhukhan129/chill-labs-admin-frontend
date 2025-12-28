@@ -1,0 +1,173 @@
+<div class="p-6 bg-white rounded-xl shadow-md">
+
+  <!-- Header -->
+  <div class="flex items-center text-sm text-gray-500 mb-2 space-x-2">
+  
+  <span 
+    class="cursor-pointer hover:text-blue-600"
+    (click)="goToSubCategories()">
+    Sub Categories
+  </span>
+  <span>/</span>
+  <span class="text-gray-700 font-medium">
+    {{ subCategoryName || 'Sub Category' }}
+  </span>
+</div>
+
+<div class="flex justify-between items-center mb-4">
+  <h2 class="text-2xl font-semibold text-gray-800">Contents</h2>
+
+  <button 
+    class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow"
+    (click)="createContent()">
+    + Add Content
+  </button>
+</div>
+
+
+  <!-- Table -->
+  <div class="overflow-auto rounded-xl shadow-sm">
+    <table class="min-w-full text-left text-gray-800 text-sm">
+      <thead class="bg-gray-800 text-white whitespace-nowrap">
+        <tr>
+          <th class="px-5 py-3 font-medium">#</th>
+          <th class="px-5 py-3 font-medium">Name</th>
+          <th class="px-5 py-3 font-medium text-center">Media</th> <!-- ✅ Added text-center -->
+          <th class="px-5 py-3 font-medium">Time</th>
+          <th class="px-5 py-3 font-medium">Featured</th>
+          <th class="px-5 py-3 text-center font-medium">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody cdkDropList [cdkDropListData]="contents" (cdkDropListDropped)="drop($event)">
+        <tr *ngFor="let item of contents; let i = index" 
+            cdkDrag 
+            class="border-b hover:bg-gray-100 transition cursor-move">
+
+          <td class="px-5 py-3">{{ i + 1 }}</td>
+          <td class="px-5 py-3 font-medium">{{ item.name }}</td>
+
+          <td class="px-5 py-3 text-center">
+
+ <!-- VIDEO ICON -->
+<button *ngIf="contentType === 'video'"
+  (click)="openPreview(item)"
+  class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M6.5 5.5v9l7-4.5-7-4.5z"/>
+  </svg>
+</button>
+
+<!-- AUDIO ICON -->
+<button *ngIf="contentType === 'audio'"
+  (click)="openPreview(item)"
+  class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-purple-600 hover:bg-purple-200">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-6z"/>
+  </svg>
+</button>
+
+<!-- BOOK ICON -->
+<button *ngIf="contentType === 'book'"
+  (click)="openPreview(item)"
+  class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-orange-100 text-orange-600 hover:bg-orange-200">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v-2H6.5A2.5 2.5 0 0 0 4 17.5v2zM6.5 3A2.5 2.5 0 0 0 4 5.5V15a3.5 3.5 0 0 1 2.5-1H20V3H6.5z"/>
+  </svg>
+</button>
+
+</td>
+
+          <td class="px-5 py-3">{{ item.time }} mins</td>
+          <td class="px-5 py-3">
+            <span class="px-2 py-1 text-xs rounded" [ngClass]="item.isFeatured ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'">
+              {{ item.isFeatured ? 'Yes' : 'No' }}
+            </span>
+          </td>
+
+          <td class="px-5 py-3 text-center space-x-2">
+            <button class="bg-blue-500 hover:bg-blue-600 rounded-lg px-3 py-1 text-white text-xs shadow" (click)="viewContent(item._id)">View</button>
+            <button class="bg-yellow-500 hover:bg-yellow-600 rounded-lg px-3 py-1 text-white text-xs shadow" (click)="editContent(item._id)">Edit</button>
+            <button class="bg-red-500 hover:bg-red-600 rounded-lg px-3 py-1 text-white text-xs shadow" (click)="deleteContent(item._id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex justify-between items-center mt-4">
+
+    <button 
+      class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50 hover:bg-gray-300"
+      (click)="goToPage(page - 1)"
+      [disabled]="page === 1">
+      Previous
+    </button>
+
+    <div class="flex space-x-1">
+      <button 
+        *ngFor="let p of [].constructor(totalPages); let i = index"
+        class="px-3 py-1 rounded border text-sm"
+        [ngClass]="page === i+1 ? 'bg-blue-600 text-white' : 'bg-white hover:bg-gray-100'"
+        (click)="goToPage(i+1)">
+        {{ i+1 }}
+      </button>
+    </div>
+
+    <button 
+      class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50 hover:bg-gray-300"
+      (click)="goToPage(page + 1)"
+      [disabled]="page === totalPages">
+      Next
+    </button>
+
+  </div>
+
+  <!-- Total Count -->
+  <div class="flex justify-end mt-2 text-sm text-gray-600">
+    Total Records: <strong class="ml-1 text-gray-900">{{ totalRecords }}</strong>
+  </div>
+
+</div>
+
+
+<!-- Preview Modal -->
+<div *ngIf="showPreviewModal" 
+     class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+
+  <div class="bg-white rounded-lg w-full max-w-3xl p-4 relative">
+
+    <!-- Close button -->
+    <button 
+      class="absolute top-2 right-2 text-gray-600 hover:text-black text-xl"
+      (click)="closePreview()">
+      ✕
+    </button>
+
+    <h3 class="text-lg font-semibold mb-4">
+      {{ selectedContent?.name }}
+    </h3>
+
+    <!-- VIDEO PLAYER -->
+    <video *ngIf="contentType === 'video'" 
+           [src]="selectedContent?.url" 
+           controls 
+           class="w-full max-h-[70vh] rounded">
+    </video>
+
+    <!-- AUDIO PLAYER -->
+    <audio *ngIf="contentType === 'audio'" 
+           [src]="selectedContent?.url" 
+           controls 
+           class="w-full mt-4">
+    </audio>
+
+    <!-- BOOK / PDF VIEWER -->
+    <iframe *ngIf="contentType === 'book'"
+        [src]="safeBookUrl"
+        class="w-full h-[70vh] rounded">
+</iframe>
+
+  </div>
+</div>

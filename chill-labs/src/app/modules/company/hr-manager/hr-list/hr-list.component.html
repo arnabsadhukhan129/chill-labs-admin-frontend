@@ -1,0 +1,137 @@
+<div class="p-6 bg-white rounded-xl shadow-md">
+
+  <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-4">
+
+  <!-- Title -->
+  <h2 class="text-2xl font-semibold text-gray-800">
+    HR Manager List
+  </h2>
+
+  <!-- Search + Add Button -->
+  <div class="flex items-center gap-2">
+
+    <!-- Search Input -->
+    <input
+      type="text"
+      placeholder="Search by name / email / company"
+      class="w-72 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+      [(ngModel)]="search"
+      (keyup.enter)="onSearch()"
+    />
+
+    <!-- Search Button -->
+    <button
+      class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+      (click)="onSearch()">
+      Search
+    </button>
+
+    <!-- Add HR -->
+    <button 
+      class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow"
+      (click)="createHR()">
+      + Add HR Manager
+    </button>
+
+  </div>
+</div>
+
+
+  <div class="overflow-auto rounded-xl shadow-sm">
+    <table class="min-w-full text-left text-gray-800 text-sm">
+      <thead class="bg-gray-800 text-white whitespace-nowrap">
+        <tr>
+          <th class="px-5 py-3">#</th>
+          <th class="px-5 py-3">Name</th>
+          <th class="px-5 py-3">Email</th>
+          <th class="px-5 py-3">Company</th>
+          <th class="px-5 py-3">Created At</th>
+          <th class="px-5 py-3 text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr 
+          *ngFor="let hr of hrList; let i = index"
+          class="border-b hover:bg-gray-100 transition">
+          
+          <td class="px-5 py-3">{{ (page - 1) * limit + (i + 1) }}</td>
+          <td class="px-5 py-3 font-medium capitalize">{{ hr.name }}</td>
+          <td class="px-5 py-3">{{ hr.email }}</td>
+
+          <td class="px-5 py-3">
+            {{ hr.companyId?.name || '-' }}
+          </td>
+
+          <td class="px-5 py-3">
+            {{ hr.createdAt | date:'short' }}
+          </td>
+
+          <td class="px-5 py-3 text-center space-x-2">
+
+            <!-- <button 
+              class="bg-blue-500 hover:bg-blue-600 rounded-lg px-3 py-1 text-white text-xs shadow"
+              (click)="viewHR(hr._id)">
+              View
+            </button>
+
+            <button 
+              class="bg-yellow-500 hover:bg-yellow-600 rounded-lg px-3 py-1 text-white text-xs shadow"
+              (click)="editHR(hr._id)">
+              Edit
+            </button> -->
+
+            <button 
+              class="bg-red-500 hover:bg-red-600 rounded-lg px-3 py-1 text-white text-xs shadow"
+              (click)="deleteHR(hr._id)">
+              Delete
+            </button>
+
+          </td>
+        </tr>
+
+        <tr *ngIf="hrList.length === 0">
+          <td colspan="7" class="text-center px-5 py-3 text-gray-500">
+            No records found
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex justify-between items-center mt-4">
+    
+    <button 
+      class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50 hover:bg-gray-300"
+      [disabled]="page === 1"
+      (click)="goToPage(page - 1)">
+      Previous
+    </button>
+
+    <div class="flex space-x-1">
+      <button 
+        *ngFor="let p of [].constructor(totalPages); let i = index"
+        class="px-3 py-1 rounded border text-sm"
+        [ngClass]="page === i+1 ? 'bg-blue-600 text-white' : 'bg-white hover:bg-gray-100'"
+        (click)="goToPage(i+1)">
+        {{ i+1 }}
+      </button>
+    </div>
+
+    <button 
+      class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50 hover:bg-gray-300"
+      [disabled]="page === totalPages"
+      (click)="goToPage(page + 1)">
+      Next
+    </button>
+
+  </div>
+
+  <!-- Total Count -->
+  <div class="flex justify-end mt-2 text-sm text-gray-600">
+    Total Records: <strong class="ml-1 text-gray-900">{{ totalRecords }}</strong>
+  </div>
+
+</div>

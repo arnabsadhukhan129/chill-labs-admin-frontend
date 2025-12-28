@@ -1,0 +1,102 @@
+<div class="p-6 bg-white rounded-xl shadow-md max-w-lg mx-auto">
+
+  <h2 class="text-xl font-bold mb-4">
+    {{ mode === 'create'
+        ? 'Create Inspiration'
+        : 'Inspiration Details' }}
+  </h2>
+
+  <form [formGroup]="form" class="space-y-4">
+
+    <!-- Title -->
+    <div>
+      <label class="block mb-1 font-medium">Title</label>
+      <input
+        type="text"
+        formControlName="title"
+        class="w-full px-3 py-2 border rounded"
+        placeholder="Enter title"
+        [readonly]="mode === 'view'"
+      />
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label class="block mb-1 font-medium">Description</label>
+      <textarea
+        rows="3"
+        formControlName="description"
+        class="w-full px-3 py-2 border rounded resize-none"
+        placeholder="Enter description"
+        [readonly]="mode === 'view'">
+      </textarea>
+    </div>
+
+    <!-- Video -->
+    <div>
+      <label class="block mb-1 font-medium">Video</label>
+
+      <input
+        *ngIf="mode !== 'view'"
+        type="file"
+        accept="video/*"
+        (change)="onVideoSelected($event)"
+        class="w-full px-3 py-2 border rounded"
+      />
+
+      <p *ngIf="isUploading" class="text-sm text-blue-600 mt-1">
+        Uploading video...
+      </p>
+
+      <div class="mt-3" *ngIf="form.value.videoUrl">
+        <video
+          [src]="form.value.videoUrl"
+          controls
+          class="w-full rounded border max-h-[360px]">
+        </video>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="flex items-center gap-2">
+      <input
+        type="checkbox"
+        formControlName="isActive"
+        class="accent-blue-600"
+        [disabled]="mode === 'view'"
+      />
+      <span class="text-sm font-medium">Active</span>
+    </div>
+
+  </form>
+
+  <!-- Action Buttons -->
+  <div class="mt-6 flex justify-end gap-3">
+
+    <!-- Edit -->
+    <button
+      *ngIf="mode === 'view'"
+      class="bg-blue-600 text-white px-4 py-2 rounded"
+      (click)="mode = 'edit'">
+      Edit
+    </button>
+
+    <!-- Save / Update -->
+    <button
+      *ngIf="mode !== 'view'"
+      class="bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50"
+      [disabled]="form.invalid"
+      (click)="save()">
+      {{ mode === 'edit' ? 'Update' : 'Save' }}
+    </button>
+
+    <!-- Back -->
+    <button
+      class="bg-gray-400 text-white px-4 py-2 rounded"
+      (click)="goBack()">
+      Back
+    </button>
+
+  </div>
+
+</div>
