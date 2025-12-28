@@ -1,0 +1,32 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EmployeeService {
+
+  private baseUrl =  `${environment.API_URL}`;
+
+  constructor(private http: HttpClient) { }
+
+ 
+//   updateCompany(id: string, data: any) {
+//     return this.http.put(`${this.baseUrl}/${id}`, data);
+//   }
+
+  deleteEmployee(id: string) {
+    return this.http.delete(`${this.baseUrl}/hr/employees/${id}`);
+  }
+
+//   getCompanyById(id: string) {
+//     return this.http.get(`${this.baseUrl}/by-id/${id}`);
+//   }
+
+
+getEmployeeList(page: number, limit: number, search: string) {
+    return this.http.get(`${this.baseUrl}/hr/employees?page=${page}&limit=${limit}&search=${search}`);
+  }
+
+}

@@ -1,0 +1,66 @@
+<div class="p-6 bg-white rounded-xl shadow-lg max-w-xl mx-auto">
+
+  <h2 class="text-xl font-semibold mb-4">
+    {{ mode === 'create' ? 'Add New Teacher' : 
+       mode === 'edit' ? 'Edit Teacher' : 'Teacher Details' }}
+  </h2>
+
+  <form [formGroup]="teacherForm" class="space-y-4">
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Name *</label>
+      <input type="text" formControlName="name"
+        class="w-full border px-3 py-2 rounded focus:ring outline-none">
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-700 mb-1">Email *</label>
+      <input type="email" formControlName="email"
+        class="w-full border px-3 py-2 rounded focus:ring outline-none">
+    </div>
+    
+     <div *ngIf="mode === 'create'">
+      <label class="block text-sm text-gray-700 mb-1">Password *</label>
+      <input type="password" formControlName="password"
+        class="w-full border px-3 py-2 rounded focus:ring outline-none">
+    </div>
+
+    <div class="flex gap-3 mt-6">
+
+      <!-- CREATE or EDIT Save -->
+      <button 
+        *ngIf="mode !== 'view'"
+        class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded shadow"
+        (click)="saveTeacher()">
+        {{ mode === 'create' ? 'Create' : 'Update' }}
+      </button>
+
+      <!-- VIEW mode → Enable Edit -->
+      <button 
+        *ngIf="mode === 'view'"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow"
+        (click)="enableEdit()">
+        Edit
+      </button>
+
+      <!-- DELETE button for edit/view -->
+      <!-- <button 
+        *ngIf="mode !== 'create'"
+        class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded shadow ml-auto"
+        (click)="deleteTeacher()">
+        Delete
+      </button> -->
+
+      <button 
+        class="px-5 py-2 border rounded"
+        (click)="backToList()">
+        Cancel
+      </button>
+
+    </div>
+  </form>
+
+  <div *ngIf="isLoading" class="text-gray-600 mt-4 text-sm">
+    Loading...
+  </div>
+</div>

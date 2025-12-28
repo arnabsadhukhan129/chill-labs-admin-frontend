@@ -1,0 +1,42 @@
+<div class="max-w-lg mx-auto p-5 bg-gray-800 text-white rounded-lg shadow-lg mt-10">
+
+  <h2 class="text-2xl font-bold mb-5 text-center">Teacher Verification</h2>
+
+  <!-- 🔴 Error Message -->
+  <div *ngIf="errorMessage" class="bg-red-500 text-white p-2 rounded mb-4 text-center">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="verifyForm" (ngSubmit)="verifyTeacher()">
+
+    <!-- Email -->
+    <label class="block mb-2 font-medium">Email</label>
+    <input type="email" formControlName="email"
+      class="w-full p-2 rounded text-black mb-4" readonly />
+
+    <!-- Role -->
+    <label class="block mb-2 font-medium">Role</label>
+    <input type="text" formControlName="role"
+      class="w-full p-2 rounded text-black mb-4" />
+
+    <!-- Code -->
+    <label class="block mb-2 font-medium">Verification Code</label>
+    <input type="text" formControlName="code"
+      class="w-full p-2 rounded text-black mb-4"
+      placeholder="Enter verification code" />
+
+    <button type="submit"
+      class="bg-blue-600 w-full py-2 rounded mt-3 hover:bg-blue-700"
+      [disabled]="isLoading">
+      {{ isLoading ? 'Verifying...' : 'Verify & Continue' }}
+    </button>
+
+    <button type="button"
+      class="bg-gray-600 w-full py-2 rounded mt-3 hover:bg-gray-700"
+      (click)="backToList()">
+      Cancel
+    </button>
+
+  </form>
+
+</div>

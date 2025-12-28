@@ -1,0 +1,43 @@
+
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ngx-toastr fix for Tailwind */
+.toast-container {
+  position: fixed !important;
+  z-index: 999999 !important;
+  pointer-events: auto !important;
+  top: 20px !important;
+  right: 20px !important;
+}
+
+.toast {
+  opacity: 1 !important;
+  background-color: #1f2937 !important; /* gray-800 */
+  color: #ffffff !important;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  padding: 16px !important;
+  margin-bottom: 10px !important;
+}
+
+.toast-success {
+  background-color: #059669 !important; /* green-600 */
+}
+
+.toast-error {
+  background-color: #dc2626 !important; /* red-600 */
+}
+
+.toast-warning {
+  background-color: #d97706 !important; /* amber-600 */
+}
+
+.toast-info {
+  background-color: #2563eb !important; /* blue-600 */
+}
+
+

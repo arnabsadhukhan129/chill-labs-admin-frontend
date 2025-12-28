@@ -1,0 +1,97 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="bg-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+         <img src="assets/Chill Labs app icon_V8 1.png" alt="Chill Labs Logo" class="h-16 w-16" />
+      </div>
+      <h1 class="text-3xl font-bold text-gray-800"> Admin Portal</h1>
+      <p class="text-gray-600 mt-2">Sign in to access your dashboard</p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" class="space-y-6">
+
+  <!-- Email -->
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+    <input
+      type="email"
+      [(ngModel)]="email"
+      name="email"
+      class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500"
+      placeholder="Enter your email"
+      required
+      email
+      #emailRef="ngModel"
+    />
+    <div *ngIf="emailRef.invalid && emailRef.touched" class="text-red-600 text-sm mt-1">
+      <span *ngIf="emailRef.errors?.['required']">Email is required.</span>
+      <span *ngIf="emailRef.errors?.['email']">Invalid email format.</span>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+    <input
+      type="password"
+      [(ngModel)]="password"
+      name="password"
+      class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500"
+      placeholder="Enter your password"
+      required
+      minlength="6"
+      #passRef="ngModel"
+    />
+    <div *ngIf="passRef.invalid && passRef.touched" class="text-red-600 text-sm mt-1">
+      <span *ngIf="passRef.errors?.['required']">Password is required.</span>
+      <span *ngIf="passRef.errors?.['minlength']">Minimum 6 characters.</span>
+    </div>
+  </div>
+
+  <!-- Role Dropdown -->
+  <!-- <div>
+    <label class="block text-sm font-medium text-gray-700 mb-2">Select Role</label>
+    <select
+      [(ngModel)]="role"
+      name="role"
+      required
+      class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500"
+      #roleRef="ngModel"
+    >
+      <option value="" disabled>Select Role</option>
+      <option value="SUPER_ADMIN">Super Admin</option>
+      <option value="HR_MANAGER">HR Manager</option>
+      <option value="SCHOOL_ADMIN">School Admin</option>
+    </select>
+    <div *ngIf="roleRef.invalid && roleRef.touched" class="text-red-600 text-sm mt-1">
+      Role selection is required.
+    </div>
+  </div> -->
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Submit Button -->
+  <button
+    type="submit"
+    [disabled]="loginForm.invalid"
+    class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+  >
+    Sign In
+  </button>
+
+</form>
+
+
+    <!-- <div class="mt-8 p-4 bg-gray-50 rounded-lg">
+      <p class="text-xs text-gray-600 font-semibold mb-2">Demo Credentials:</p>
+      <div class="space-y-1 text-xs text-gray-700">
+        <p><strong>Super Admin:</strong> superadmin@yopmail.com / Admin@123</p>
+        <p><strong>HR Manager:</strong> shyam@yopmail.com / 123456</p>
+        <p><strong>School Admin:</strong> ram@yopmail.com / 123456</p>
+      </div>
+    </div> -->
+  </div>
+</div>

@@ -1,0 +1,144 @@
+<div class="p-6 bg-white rounded-xl shadow-md">
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-4">
+
+    <!-- Left: Title -->
+    <h2 class="text-2xl font-semibold text-gray-800">
+      Guest Users
+    </h2>
+
+    <!-- Right: Search -->
+    <div class="flex items-center gap-2">
+
+      <input
+        type="text"
+        placeholder="Search by name or email"
+        class="w-72 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        [(ngModel)]="search"
+        (keyup.enter)="onSearch()"
+      />
+
+      <button
+        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+        (click)="onSearch()">
+        Search
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-auto rounded-xl shadow-sm">
+    <table class="min-w-full text-left text-gray-800 text-sm">
+      <thead class="bg-gray-800 text-white whitespace-nowrap">
+        <tr>
+          <th class="px-5 py-3 font-medium">#</th>
+          <th class="px-5 py-3 font-medium">Name</th>
+          <th class="px-5 py-3 font-medium">Email</th>
+          <th class="px-5 py-3 font-medium">Created At</th>
+          <th class="px-5 py-3 font-medium text-center">Actions</th>
+
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr
+          *ngFor="let guest of guests; let i = index"
+          class="border-b hover:bg-gray-100 transition">
+
+          <td class="px-5 py-3">
+            {{ (page - 1) * limit + (i + 1) }}
+          </td>
+
+          <td class="px-5 py-3 font-medium capitalize">
+            {{ guest.name }}
+          </td>
+
+          <td class="px-5 py-3">
+            {{ guest.email }}
+          </td>
+
+          <td class="px-5 py-3">
+            {{ guest.createdAt | date:'short' }}
+          </td>
+           <!-- Actions -->
+  <td class="px-5 py-3 text-center">
+  <div class="flex justify-center gap-2">
+
+    <!-- <button
+      class="bg-blue-500 hover:bg-blue-600 rounded-lg px-3 py-1 text-white text-xs shadow"
+      (click)="viewGuest(guest._id)">
+      View
+    </button>
+
+    <button
+      class="bg-yellow-500 hover:bg-yellow-600 rounded-lg px-3 py-1 text-white text-xs shadow"
+      (click)="editGuest(guest._id)">
+      Edit
+    </button> -->
+
+    <button
+      class="bg-red-500 hover:bg-red-600 rounded-lg px-3 py-1 text-white text-xs shadow"
+      (click)="deleteGuest(guest._id)">
+      Delete
+    </button>
+
+  </div>
+</td>
+
+        </tr>
+
+        <tr *ngIf="guests.length === 0">
+          <td colspan="4" class="px-5 py-3 text-center text-gray-500">
+            No guest users found
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+ <!-- Pagination -->
+<div class="flex justify-between items-center mt-4">
+
+  <!-- Previous -->
+  <button
+    class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 disabled:opacity-50"
+    [disabled]="page === 1"
+    (click)="goToPage(page - 1)">
+    Previous
+  </button>
+
+  <!-- Page Numbers -->
+  <div class="flex space-x-1">
+    <button
+      *ngFor="let _ of [].constructor(totalPages); let i = index"
+      class="px-3 py-1 rounded border text-sm"
+      [ngClass]="page === (i + 1)
+        ? 'bg-blue-600 text-white'
+        : 'bg-white hover:bg-gray-100'"
+      (click)="goToPage(i + 1)">
+      {{ i + 1 }}
+    </button>
+  </div>
+
+  <!-- Next -->
+  <button
+    class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 disabled:opacity-50"
+    [disabled]="page === totalPages"
+    (click)="goToPage(page + 1)">
+    Next
+  </button>
+
+</div>
+
+<!-- Total Records -->
+<div class="flex justify-end mt-2 text-sm text-gray-600">
+  Total Records:
+  <strong class="ml-1 text-gray-900">{{ totalRecords }}</strong>
+</div>
+
+
+</div>
